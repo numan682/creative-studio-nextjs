@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tp-font-body: var(--font-dm-sans), sans-serif;
+  --tp-font-heading: var(--font-federo), sans-serif;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  @apply antialiased;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+.not-found-wrap {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+/* Safety fallback: never let the preloader block rendering forever. */
+#loading {
+  animation: preloader-force-hide 0.01s linear 4s forwards;
+}
+
+@keyframes preloader-force-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
