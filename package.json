@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "audit": "npm audit"
+    "audit": "npm audit",
+    "sync:template-data": "node scripts/migrate-template-pages-to-data.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

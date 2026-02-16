@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Federo } from "next/font/google";
+import { siteConfig } from "@/core/config/site.config";
 import { cn } from "@/shared/utils/classname";
 import { TemplateScriptLoader } from "@/shared/ui/template-script-loader";
 import "@/shared/styles/globals.css";
@@ -41,19 +42,33 @@ const templateScripts = [
   "/assets/js/jarallax.min.js",
   "/assets/js/nice-select.js",
   "/assets/js/wow.js",
-  "/assets/js/mobile-menu-scripts.js",
   "/assets/js/main.js",
   "/assets/js/ajax-form.js"
 ];
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
+  applicationName: siteConfig.brandName,
   title: {
-    default: "Creative Studio",
-    template: "%s | Creative Studio"
+    default: siteConfig.brandName,
+    template: `%s | ${siteConfig.brandName}`
   },
-  description: "Creative Studio website template rebuilt in Next.js.",
+  description: siteConfig.seo.defaultDescription,
   icons: {
     icon: "/assets/img/logo/favicon.svg"
+  },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.brandName,
+    locale: siteConfig.seo.locale,
+    title: siteConfig.brandName,
+    description: siteConfig.seo.defaultDescription,
+    url: siteConfig.siteUrl
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.brandName,
+    description: siteConfig.seo.defaultDescription
   },
   robots: {
     index: true,

@@ -18,6 +18,14 @@ npm run build
 npm run start
 ```
 
+## Sync template content data
+
+```bash
+npm run sync:template-data
+```
+
+This regenerates `src/features/template/data/template-pages.data.json` from the original HTML source at `../html`.
+
 ## Contact form
 
 The template contact forms now post to `/api/contact`.
@@ -27,7 +35,7 @@ SMTP delivery is optional. If SMTP is not configured, messages are logged on the
 Set these environment variables to send real emails:
 
 ```bash
-CONTACT_RECEIVER=maik@jhnuman.com
+CONTACT_RECEIVER=mail@jhnuman.com
 SMTP_HOST=smtp.example.com
 SMTP_PORT=587
 SMTP_USER=your_smtp_user
@@ -42,6 +50,7 @@ SMTP_SECURE=false
 - `src/features/contact/*`: contact request parsing/controller
 - `src/core/services/*`: OOP singleton services (template + contact)
 - `src/shared/*`: generic UI + utility helpers
-- `template-pages/*.html`: source template pages
+- `src/features/template/data/template-pages.data.json`: Next.js page content data source
+- `scripts/migrate-template-pages-to-data.mjs`: one-command data sync script
 - `public/assets/*`: static assets
-- `src/pages/api/contact.ts`: API endpoint used by template forms
+- `src/app/api/contact/route.ts`: API endpoint used by template forms

@@ -1,14 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 type TemplateScriptLoaderProps = {
   scripts: string[];
 };
 
 export function TemplateScriptLoader({ scripts }: TemplateScriptLoaderProps) {
+  const hasBootedRef = useRef(false);
+
   useEffect(() => {
+    if (hasBootedRef.current) {
+      return;
+    }
+
+    hasBootedRef.current = true;
+
     let canceled = false;
+    const pageAlreadyLoaded = document.readyState === "complete";
 
     const loadScript = async (src: string) => {
       if (document.querySelector(`script[data-template-script="${src}"]`)) {
@@ -19,7 +28,6 @@ export function TemplateScriptLoader({ scripts }: TemplateScriptLoaderProps) {
         const script = document.createElement("script");
         script.src = src;
         script.async = false;
-        script.defer = true;
         script.dataset.templateScript = src;
         script.onload = () => resolve();
         script.onerror = () => resolve();
@@ -36,19 +44,22 @@ export function TemplateScriptLoader({ scripts }: TemplateScriptLoaderProps) {
       }
     };
 
-    const start = () => {
-      void boot();
-    };
+    void boot().then(() => {
+      if (canceled) {
+        return;
+      }
 
-    if (document.readyState === "complete") {
-      start();
-    } else {
-      window.addEventListener("load", start, { once: true });
-    }
+      // Theme scripts bind critical init logic on `window.load`.
+      // If scripts are attached after the real load event, replay it once.
+      if (pageAlreadyLoaded) {
+        window.dispatchEvent(new Event("load"));
+      }
+
+      window.dispatchEvent(new Event("resize"));
+    });
 
     return () => {
       canceled = true;
-      window.removeEventListener("load", start);
     };
   }, [scripts]);
 

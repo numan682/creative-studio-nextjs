@@ -1,3 +1,4 @@
+import { siteConfig } from "@/core/config/site.config";
 import type {
   OrganizationJsonLdDto,
   TemplatePageViewModel,
@@ -7,7 +8,7 @@ import { templateAssetService } from "@/core/services/template/template-asset.se
 import { templateRepository } from "@/core/services/template/template-repository.service";
 
 export class TemplateService {
-  private readonly siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  private readonly siteUrl = siteConfig.siteUrl;
 
   public async getPageBySlug(slug?: string[]): Promise<TemplatePageViewModel | null> {
     const page = await templateRepository.getPageBySlug(slug);
@@ -34,15 +35,15 @@ export class TemplateService {
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: "Creative Studio",
+        name: siteConfig.brandName,
         url: this.siteUrl,
-        email: "maik@jhnuman.com",
-        telephone: "+8801317558946",
+        email: siteConfig.contact.email,
+        telephone: siteConfig.contact.phone,
         logo: `${this.siteUrl}/assets/img/logo/creativeStudioDark.png`,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Dhaka",
-          addressCountry: "Bangladesh"
+          addressLocality: siteConfig.contact.city,
+          addressCountry: siteConfig.contact.country
         }
       },
       {

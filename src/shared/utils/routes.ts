@@ -1,8 +1,3 @@
-export const toTemplateRoute = (fileName: string) => {
-  const base = fileName.replace(/\.html$/i, "");
-  return base.toLowerCase() === "index" ? "/" : `/${base}`;
-};
-
 export const toTemplateFileName = (slug?: string[]) => {
   if (!slug || slug.length === 0) {
     return "index.html";

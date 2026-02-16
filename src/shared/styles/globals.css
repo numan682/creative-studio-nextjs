@@ -17,16 +17,10 @@ body {
   @apply antialiased;
 }
 
-img,
-svg,
-video,
-canvas {
-  display: block;
+/* Preserve template-native image/icon behavior and only ensure Next image safety. */
+.template-root img[data-nimg] {
   max-width: 100%;
-}
-
-a {
-  text-underline-offset: 0.2em;
+  height: auto;
 }
 
 .not-found-wrap {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { siteConfig } from "@/core/config/site.config";
 import { templateService } from "@/core/services/template/template.service";
 import { TemplatePageRenderer } from "@/features/template/components/template-page-renderer";
 import { TemplateStructuredData } from "@/features/template/components/template-structured-data";
@@ -22,7 +23,7 @@ export async function generateMetadata({
 
   if (!page) {
     return {
-      title: "Not Found | Creative Studio"
+      title: "Not Found"
     };
   }
 
@@ -33,7 +34,7 @@ export async function generateMetadata({
       canonical: page.canonicalUrl
     },
     openGraph: {
-      title: `${page.title} | Creative Studio`,
+      title: `${page.title} | ${siteConfig.brandName}`,
       description: page.description,
       url: page.canonicalUrl,
       type: "website"

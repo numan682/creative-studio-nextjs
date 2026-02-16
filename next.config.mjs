@@ -59,7 +59,7 @@ export default function nextConfig(phase) {
     compress: true,
     images: {
       formats: ["image/avif", "image/webp"],
-      qualities: [75, 80, 90]
+      qualities: [75, 80, 90, 100]
     },
     async headers() {
       return [

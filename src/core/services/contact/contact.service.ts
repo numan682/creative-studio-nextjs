@@ -1,11 +1,12 @@
 import nodemailer from "nodemailer";
+import { siteConfig } from "@/core/config/site.config";
 import type {
   ContactSubmissionDto,
   ContactSubmissionResultDto
 } from "@/features/contact/types/contact.types";
 
 export class ContactService {
-  private readonly recipient = process.env.CONTACT_RECEIVER || "maik@jhnuman.com";
+  private readonly recipient = process.env.CONTACT_RECEIVER || siteConfig.contact.email;
 
   public async submit(
     payload: ContactSubmissionDto
